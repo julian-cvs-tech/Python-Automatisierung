@@ -1,6 +1,6 @@
 """
-Workflow-Automatisierung
-Funktionen zur Automatisierung von IT-Workflows und Datenverarbeitung
+Workflow Automatisierung
+Funktionen zur Automatisierung von IT Workflows und Datenverarbeitung
 """
 
 import csv
@@ -12,11 +12,11 @@ from collections import defaultdict
 
 def process_csv_file(input_file, output_file=None, filter_func=None, transform_func=None):
     """
-    Verarbeitet CSV-Dateien mit optionalen Filtern und Transformationen
+    Verarbeitet CSV Dateien mit optionalen Filtern und Transformationen
     
     Args:
-        input_file: Eingabe-CSV-Datei
-        output_file: Ausgabe-CSV-Datei (optional)
+        input_file: Eingabe CSV Datei
+        output_file: Ausgabe CSV Datei (optional)
         filter_func: Funktion zum Filtern von Zeilen (optional)
         transform_func: Funktion zum Transformieren von Zeilen (optional)
     """
@@ -57,16 +57,16 @@ def process_csv_file(input_file, output_file=None, filter_func=None, transform_f
         print(f"✓ Ausgabe gespeichert: {output_path}")
         
     except Exception as e:
-        print(f"Fehler beim Verarbeiten der CSV-Datei: {e}")
+        print(f"Fehler beim Verarbeiten der CSV Datei: {e}")
 
 
 def merge_csv_files(file_list, output_file, on_key=None):
     """
-    Führt mehrere CSV-Dateien zusammen
+    Führt mehrere CSV Dateien zusammen
     
     Args:
-        file_list: Liste von CSV-Datei-Pfaden
-        output_file: Ausgabe-CSV-Datei
+        file_list: Liste von CSV Datei Pfaden
+        output_file: Ausgabe CSV Datei
         on_key: Spaltenname für den Merge (optional)
     """
     all_rows = []
@@ -113,8 +113,8 @@ def generate_report(data_file, output_file="report.txt", format_type="summary"):
     Generiert einen Bericht aus Daten
     
     Args:
-        data_file: CSV-Datei mit Daten
-        output_file: Ausgabe-Bericht-Datei
+        data_file: CSV Datei mit Daten
+        output_file: Ausgabe Bericht Datei
         format_type: Berichtsformat ("summary", "detailed")
     """
     data_path = Path(data_file)
@@ -167,11 +167,11 @@ def generate_report(data_file, output_file="report.txt", format_type="summary"):
 
 def convert_csv_to_json(csv_file, json_file=None):
     """
-    Konvertiert CSV-Datei zu JSON-Format
+    Konvertiert CSV Datei zu JSON Format
     
     Args:
-        csv_file: Eingabe-CSV-Datei
-        json_file: Ausgabe-JSON-Datei (optional)
+        csv_file: Eingabe CSV Datei
+        json_file: Ausgabe JSON Datei (optional)
     """
     csv_path = Path(csv_file)
     

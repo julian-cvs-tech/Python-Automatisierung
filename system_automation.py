@@ -1,5 +1,5 @@
 """
-Systemaufgaben-Automatisierung
+Systemaufgaben Automatisierung
 Funktionen zur Automatisierung von Systemwartungsaufgaben
 """
 
@@ -14,8 +14,8 @@ def setup_logging(log_file="automation.log", log_level=logging.INFO):
     Konfiguriert Logging für Automatisierungsaufgaben
     
     Args:
-        log_file: Name der Log-Datei
-        log_level: Logging-Level
+        log_file: Name der Log Datei
+        log_level: Logging Level
     """
     logging.basicConfig(
         level=log_level,
@@ -30,16 +30,16 @@ def setup_logging(log_file="automation.log", log_level=logging.INFO):
 
 def analyze_log_file(log_file, error_only=False):
     """
-    Analysiert Log-Dateien und zeigt Statistiken
+    Analysiert Log Dateien und zeigt Statistiken
     
     Args:
-        log_file: Pfad zur Log-Datei
+        log_file: Pfad zur Log Datei
         error_only: Nur Fehler anzeigen
     """
     log_path = Path(log_file)
     
     if not log_path.exists():
-        print(f"Log-Datei {log_file} existiert nicht.")
+        print(f"Log Datei {log_file} existiert nicht.")
         return
     
     error_count = 0
@@ -60,27 +60,27 @@ def analyze_log_file(log_file, error_only=False):
                 elif 'info' in line_lower:
                     info_count += 1
         
-        print(f"\n=== Log-Analyse: {log_file} ===\n")
+        print(f"\n=== Log Analyse: {log_file} ===\n")
         print(f"Fehler: {error_count}")
         print(f"Warnungen: {warning_count}")
         print(f"Info: {info_count}")
         print(f"Gesamt Zeilen: {line_num}")
         
         if error_only and error_lines:
-            print("\n=== Fehler-Zeilen ===")
+            print("\n=== Fehler Zeilen ===")
             for line_num, line in error_lines[:20]:  # Zeige max. 20 Fehler
                 print(f"Zeile {line_num}: {line}")
             
     except Exception as e:
-        print(f"Fehler beim Lesen der Log-Datei: {e}")
+        print(f"Fehler beim Lesen der Log Datei: {e}")
 
 
 def cleanup_logs(log_directory, max_size_mb=10, keep_days=7):
     """
-    Bereinigt alte oder große Log-Dateien
+    Bereinigt alte oder große Log Dateien
     
     Args:
-        log_directory: Verzeichnis mit Log-Dateien
+        log_directory: Verzeichnis mit Log Dateien
         max_size_mb: Maximale Dateigröße in MB
         keep_days: Anzahl der Tage, die Logs behalten werden sollen
     """
@@ -88,7 +88,7 @@ def cleanup_logs(log_directory, max_size_mb=10, keep_days=7):
     log_dir = Path(log_directory)
     
     if not log_dir.exists():
-        print(f"Log-Verzeichnis {log_directory} existiert nicht.")
+        print(f"Log Verzeichnis {log_directory} existiert nicht.")
         return
     
     max_size_bytes = max_size_mb * 1024 * 1024
@@ -121,7 +121,7 @@ def cleanup_logs(log_directory, max_size_mb=10, keep_days=7):
                 except Exception as e:
                     print(f"Fehler beim Löschen: {e}")
     
-    print(f"\n✓ {cleaned} Log-Dateien bereinigt")
+    print(f"\n✓ {cleaned} Log Dateien bereinigt")
 
 
 def check_disk_space(path="."):
@@ -161,23 +161,23 @@ def check_disk_space(path="."):
 
 def monitor_system_health():
     """
-    Überwacht grundlegende Systemgesundheits-Metriken
+    Überwacht grundlegende Systemgesundheits Metriken
     """
     import psutil
     import platform
     
     try:
-        print("\n=== System-Status ===\n")
+        print("\n=== System Status ===\n")
         
-        # CPU-Auslastung
+        # CPU Auslastung
         cpu_percent = psutil.cpu_percent(interval=1)
-        print(f"CPU-Auslastung: {cpu_percent}%")
+        print(f"CPU Auslastung: {cpu_percent}%")
         
-        # RAM-Auslastung
+        # RAM Auslastung
         memory = psutil.virtual_memory()
-        print(f"RAM-Auslastung: {memory.percent}% ({memory.used / (1024**3):.2f} GB / {memory.total / (1024**3):.2f} GB)")
+        print(f"RAM Auslastung: {memory.percent}% ({memory.used / (1024**3):.2f} GB / {memory.total / (1024**3):.2f} GB)")
         
-        # System-Info
+        # System Info
         print(f"\nSystem: {platform.system()} {platform.release()}")
         print(f"Prozessor: {platform.processor()}")
         

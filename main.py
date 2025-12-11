@@ -42,14 +42,14 @@ def print_menu():
     print("    - Backup erstellen")
     
     print("\n[2] Systemaufgaben")
-    print("    - Log-Dateien analysieren")
-    print("    - Log-Dateien bereinigen")
+    print("    - Log Dateien analysieren")
+    print("    - Log Dateien bereinigen")
     print("    - Festplattenspeicher überprüfen")
-    print("    - System-Status überwachen")
+    print("    - System Status überwachen")
     
-    print("\n[3] Workflow-Automatisierung")
-    print("    - CSV-Dateien verarbeiten")
-    print("    - CSV-Dateien zusammenführen")
+    print("\n[3] Workflow Automatisierung")
+    print("    - CSV Dateien verarbeiten")
+    print("    - CSV Dateien zusammenführen")
     print("    - Bericht generieren")
     print("    - CSV zu JSON konvertieren")
     print("    - Dateien im Batch umbenennen")
@@ -89,7 +89,7 @@ def menu_dateiverwaltung():
         
         elif choice == "4":
             source = input("Quellverzeichnis: ").strip()
-            backup = input("Backup-Verzeichnis: ").strip()
+            backup = input("Backup Verzeichnis: ").strip()
             if source and backup:
                 Path(backup).mkdir(parents=True, exist_ok=True)
                 create_backup(source, backup)
@@ -102,22 +102,22 @@ def menu_systemaufgaben():
     """Menü für Systemaufgaben"""
     while True:
         print("\n--- Systemaufgaben ---")
-        print("[1] Log-Dateien analysieren")
-        print("[2] Log-Dateien bereinigen")
+        print("[1] Log Dateien analysieren")
+        print("[2] Log Dateien bereinigen")
         print("[3] Festplattenspeicher überprüfen")
-        print("[4] System-Status überwachen")
+        print("[4] System Status überwachen")
         print("[0] Zurück zum Hauptmenü")
         
         choice = input("\nAuswahl: ").strip()
         
         if choice == "1":
-            log_file = input("Log-Datei (Pfad): ").strip()
+            log_file = input("Log Datei (Pfad): ").strip()
             error_only = input("Nur Fehler anzeigen? (j/n): ").strip().lower() == "j"
             if log_file:
                 analyze_log_file(log_file, error_only)
         
         elif choice == "2":
-            log_dir = input("Log-Verzeichnis: ").strip()
+            log_dir = input("Log Verzeichnis: ").strip()
             max_size = input("Max. Größe in MB (Standard: 10): ").strip()
             max_size = int(max_size) if max_size.isdigit() else 10
             keep_days = input("Tage behalten (Standard: 7): ").strip()
@@ -137,11 +137,11 @@ def menu_systemaufgaben():
 
 
 def menu_workflow():
-    """Menü für Workflow-Automatisierung"""
+    """Menü für Workflow Automatisierung"""
     while True:
-        print("\n--- Workflow-Automatisierung ---")
-        print("[1] CSV-Datei verarbeiten")
-        print("[2] CSV-Dateien zusammenführen")
+        print("\n--- Workflow Automatisierung ---")
+        print("[1] CSV Datei verarbeiten")
+        print("[2] CSV Dateien zusammenführen")
         print("[3] Bericht generieren")
         print("[4] CSV zu JSON konvertieren")
         print("[5] Dateien im Batch umbenennen")
@@ -150,27 +150,27 @@ def menu_workflow():
         choice = input("\nAuswahl: ").strip()
         
         if choice == "1":
-            csv_file = input("CSV-Datei: ").strip()
-            output_file = input("Ausgabe-Datei (optional): ").strip() or None
+            csv_file = input("CSV Datei: ").strip()
+            output_file = input("Ausgabe Datei (optional): ").strip() or None
             if csv_file:
                 process_csv_file(csv_file, output_file)
         
         elif choice == "2":
-            files_input = input("CSV-Dateien (kommagetrennt): ").strip()
+            files_input = input("CSV Dateien (kommagetrennt): ").strip()
             files = [f.strip() for f in files_input.split(",") if f.strip()]
-            output = input("Ausgabe-Datei: ").strip()
+            output = input("Ausgabe Datei: ").strip()
             if files and output:
                 merge_csv_files(files, output)
         
         elif choice == "3":
-            data_file = input("Daten-Datei (CSV): ").strip()
-            output = input("Ausgabe-Bericht (Standard: report.txt): ").strip() or "report.txt"
+            data_file = input("Daten Datei (CSV): ").strip()
+            output = input("Ausgabe Bericht (Standard: report.txt): ").strip() or "report.txt"
             if data_file:
                 generate_report(data_file, output)
         
         elif choice == "4":
-            csv_file = input("CSV-Datei: ").strip()
-            json_file = input("JSON-Datei (optional): ").strip() or None
+            csv_file = input("CSV Datei: ").strip()
+            json_file = input("JSON Datei (optional): ").strip() or None
             if csv_file:
                 convert_csv_to_json(csv_file, json_file)
         

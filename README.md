@@ -1,13 +1,13 @@
 # Python Automatisierung
 
 Skripte zur Automatisierung von Systemaufgaben und Workflows.
-Praktische Anwendung für IT-Prozesse.
+Praktische Anwendung für IT Prozesse.
 
 ## Features
 
 - **Dateiverwaltung**: Automatische Organisation und Bereinigung von Dateien
-- **Systemaufgaben**: Log-Verwaltung und Backup-Funktionen
-- **Workflow-Automatisierung**: CSV-Verarbeitung und Datenverwaltung
+- **Systemaufgaben**: Log Verwaltung und Backup Funktionen
+- **Workflow Automatisierung**: CSV Verarbeitung und Datenverwaltung
 
 ## Installation
 
@@ -25,5 +25,5 @@ python main.py
 
 - `file_automation.py`: Dateiverwaltung und Organisation
 - `system_automation.py`: Systemaufgaben und Wartung
-- `workflow_automation.py`: Workflow-Automatisierung
+- `workflow_automation.py`: Workflow Automatisierung
 

@@ -1,5 +1,5 @@
 """
-Dateiverwaltung-Automatisierung
+Dateiverwaltung Automatisierung
 Funktionen zur automatischen Organisation und Bereinigung von Dateien
 """
 
@@ -128,7 +128,7 @@ def create_backup(source_dir, backup_dir):
     
     Args:
         source_dir: Quellverzeichnis
-        backup_dir: Backup-Verzeichnis
+        backup_dir: Backup Verzeichnis
     """
     source_dir = Path(source_dir)
     backup_dir = Path(backup_dir)
